@@ -25,7 +25,7 @@
 
             // 1. Фильтрация
             // IsRead
-            if (options?.IsRead.HasValue == true)
+            if (options?.IsRead.HasValue)
             {
                 query = query.Where(n => n.IsRead == options.IsRead.Value);
             }
@@ -37,7 +37,7 @@
             }
 
             // MinPriority
-            if (options?.MinPriority.HasValue == true)
+            if (options?.MinPriority.HasValue)
             {
                 query = query.Where(n => n.Priority >= options.MinPriority.Value);
             }
@@ -57,7 +57,7 @@
             // Мы сначала фильтруем, потом сортируем.
             IOrderedQueryable<Notification>? orderedQuery = null;
 
-            if (options?.SortBy.HasValue == true)
+            if (options?.SortBy.HasValue)
             {
                 switch (options.SortBy.Value)
                 {
@@ -91,3 +91,4 @@
         }
     }
 }
+
